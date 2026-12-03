@@ -226,6 +226,19 @@ test("status reports API errors", async () => {
   assert.equal(result.error?.status, 401);
 });
 
+test("fetch is bound to the global scope", async () => {
+  let observed: unknown = "unset";
+  const fetch = function (this: unknown) {
+    observed = this;
+    return Promise.resolve(jsonResponse(machine({ state: "running" })));
+  };
+
+  const result = await make(fetch).status();
+
+  assert.equal(result.ok, true);
+  assert.equal(observed, globalThis);
+});
+
 test("config validation rejects missing credentials", () => {
   assert.throws(
     () =>

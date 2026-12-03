@@ -127,7 +127,7 @@ function normalizeConfig(config: KeepaliveConfig): {
     machineId,
     apiUrl: rawApiUrl,
     requestTimeoutMs,
-    fetch: config.fetch ?? globalThis.fetch,
+    fetch: (config.fetch ?? globalThis.fetch).bind(globalThis),
     runtime: {
       bufferMinutes,
       pollIntervalMs,
