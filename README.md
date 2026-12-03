@@ -8,11 +8,13 @@ The package contains a small TypeScript core plus a Cloudflare Worker adapter. I
 
 ## Install
 
+This package is distributed from GitHub, not the npm registry.
+
 ```bash
-npm install instabox-24-hours
+npm install github:bayusetiawan42/instabox-24-hours
 ```
 
-Node.js 20 or newer.
+The git install runs the `prepare` script and builds `dist` automatically. Node.js 20 or newer.
 
 ## Quick start (Node)
 
@@ -75,16 +77,15 @@ Without `STATUS_TOKEN`, `/status` returns `404`. With the wrong token it returns
 
 ## Keys and configuration
 
-| Variable                 | Required     | Used by       | Notes                                                                   |
-| ------------------------ | ------------ | ------------- | ----------------------------------------------------------------------- |
-| `INSTABOX_API_KEY`       | Yes          | Core / Worker | Instabox API key with `machines:write`. Do not grant `machines:delete`. |
-| `INSTABOX_MACHINE_ID`    | Yes          | Core / Worker | Machine to keep alive, for example `m_agrdkrlp6dh7ilhrmbne642kzq`.      |
-| `INSTABOX_API_URL`       | No           | Core / Worker | Defaults to `https://api.instabox.sh`.                                  |
-| `MAX_RUN_BUFFER_MINUTES` | No           | Core / Worker | Minutes before max-run to cycle. Default `10`.                          |
-| `STATUS_TOKEN`           | No           | Worker        | Enables the bearer-protected `/status` endpoint.                        |
-| `CLOUDFLARE_API_TOKEN`   | Deploy only  | Wrangler      | Account token with **Workers Scripts: Edit**.                           |
-| `CLOUDFLARE_ACCOUNT_ID`  | Deploy only  | Wrangler      | Cloudflare account ID.                                                  |
-| `NPM_TOKEN`              | Publish only | CI            | npm automation token. Never commit it.                                  |
+| Variable                 | Required    | Used by       | Notes                                                                   |
+| ------------------------ | ----------- | ------------- | ----------------------------------------------------------------------- |
+| `INSTABOX_API_KEY`       | Yes         | Core / Worker | Instabox API key with `machines:write`. Do not grant `machines:delete`. |
+| `INSTABOX_MACHINE_ID`    | Yes         | Core / Worker | Machine to keep alive, for example `m_agrdkrlp6dh7ilhrmbne642kzq`.      |
+| `INSTABOX_API_URL`       | No          | Core / Worker | Defaults to `https://api.instabox.sh`.                                  |
+| `MAX_RUN_BUFFER_MINUTES` | No          | Core / Worker | Minutes before max-run to cycle. Default `10`.                          |
+| `STATUS_TOKEN`           | No          | Worker        | Enables the bearer-protected `/status` endpoint.                        |
+| `CLOUDFLARE_API_TOKEN`   | Deploy only | Wrangler      | Account token with **Workers Scripts: Edit**.                           |
+| `CLOUDFLARE_ACCOUNT_ID`  | Deploy only | Wrangler      | Cloudflare account ID.                                                  |
 
 The API key belongs to one Instabox workspace. The machine must be in the same workspace. A restricted key with only `machines:write` is enough; this package never deletes machines.
 
